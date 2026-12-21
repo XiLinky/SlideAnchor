@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SlideAnchor · 互动导览</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span data-icon="locate-fixed"></span>SlideAnchor</div>
+  <div class="file"><i data-icon="image"></i><b id="filename"></b><small id="example">示例</small></div>
+  <div class="actions">
+    <span class="local"><i data-icon="shield-check"></i>仅本地</span>
+    <button id="open" title="打开本地图像"><i data-icon="folder-open"></i><span>打开图像</span></button>
+    <button id="load" title="导入路线 JSON" aria-label="导入路线 JSON" data-icon="file-up"></button>
+    <button id="save" data-icon="download" title="导出路线 JSON" aria-label="导出路线 JSON"></button>
+    <button id="share" class="primary"><i data-icon="share-2"></i>分享</button>
+  </div>
+</header>
+<main>
+  <section class="workspace">
+    <div id="stage">
+      <canvas id="slide" aria-label="图像视窗"></canvas>
+      <div id="markers"></div>
+      <div class="floating tools">
+        <button data-icon="move" id="pan" aria-label="平移" title="平移"></button>
+        <button data-icon="map-pin-plus" id="pin" aria-label="添加书签" title="添加书签"></button>
+        <button data-icon="eye" id="visibility" aria-label="隐藏书签" title="隐藏书签"></button>
+      </div>
+      <div class="floating zoom">
+        <button data-icon="minus" id="out" aria-label="缩小" title="缩小"></button>
+        <output id="percent"></output>
+        <button data-icon="plus" id="in" aria-label="放大" title="放大"></button>
+        <button data-icon="maximize" id="fit" aria-label="完整视图" title="完整视图"></button>
+      </div>
+      <canvas id="map" class="floating" aria-label="图像导航" title="定位视窗"></canvas>
+      <div id="reticle" hidden data-icon="focus"></div>
+      <div class="floating" id="status" hidden></div>
+      <div id="toast" hidden role="status"></div>
+    </div>
+    <section id="player">
+      <button id="play" class="primary"></button>
+      <button id="prev" data-icon="skip-back" title="上一站" aria-label="上一站"></button>
+      <button id="next" data-icon="skip-forward" title="下一站" aria-label="下一站"></button>
+      <input type="range" id="scrub" min="0" value="0" step="0.01" aria-label="导览进度">
+      <output id="time"></output>
+      <select id="speed" title="播放速度" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </section>
+    <footer><span id="size"></span><span id="cursor"></span><button id="restore"><i data-icon="rotate-ccw"></i>还原原稿</button></footer>
+  </section>
+  <aside>
+    <div class="modes">
+      <button id="tourMode"><i data-icon="route"></i>互动导览</button>
+      <button id="quizMode"><i data-icon="scan-search"></i>盲找挑战</button>
+    </div>
+    <section id="route" class="bookmarks">
+      <div class="heading"><h1>镜头路线 <small id="count"></small></h1>
+        <button data-icon="map-pin-plus" id="centerPin" aria-label="在此插入镜头" title="在当前站后插入视窗中心"></button>
+      </div>
+      <div id="list"></div>
+      <div class="capture">
+        <div class="heading"><h2 id="captureTitle">录制路线</h2><button id="revert" data-icon="undo-2" title="撤销本次录制" aria-label="撤销本次录制"></button></div>
+        <div class="buttons">
+          <button id="record"><i data-icon="circle-dot"></i>开始录制</button>
+          <button id="capture" title="立即加入当前镜头"><i data-icon="plus"></i>插入镜头</button>
+        </div>
+      </div>
+    </section>
+    <section id="quiz" hidden>
+      <div class="heading"><h1 id="question"></h1><button id="restart" title="重新挑战" aria-label="重新挑战" data-icon="rotate-ccw"></button></div>
+      <div id="clueBox"><canvas id="clue" width="520" height="300"></canvas><i data-icon="crosshair"></i></div>
+      <h2 id="prompt"></h2>
+      <p id="feedback" role="status"></p>
+      <div class="buttons">
+        <button id="answer" title="揭晓位置"><i data-icon="locate-fixed"></i>揭晓位置</button>
+        <button id="advance" class="primary">下一站<i data-icon="arrow-right"></i></button>
+      </div>
+      <button id="review" hidden><i data-icon="download"></i>导出复习导览</button>
+    </section>
+  </aside>
+</main>
+<input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="jsonInput" accept=".json,application/json" hidden>
+<dialog id="edit">
+  <form id="editor">
+    <div class="heading"><h2 id="formTitle"></h2><button type="button" data-icon="x" id="close" title="取消" aria-label="取消"></button></div>
+    <label>名称<input id="name" required maxlength="40" autocomplete="off"></label>
+    <div class="order"><button id="earlier" type="button"><i data-icon="arrow-up"></i>提前</button><button id="later" type="button"><i data-icon="arrow-down"></i>延后</button></div>
+    <label>备注<textarea id="note" rows="3" maxlength="300"></textarea></label>
+    <div class="buttons"><button type="button" id="remove" title="删除书签" aria-label="删除书签" data-icon="trash-2"></button><button class="primary">保存镜头</button></div>
+  </form>
+</dialog>
+<dialog id="shareBox">
+  <div class="heading"><h2>分享互动文件</h2><button data-icon="x" id="cancelShare" title="取消" aria-label="取消"></button></div>
+  <p id="shareTitle"></p>
+  <p class="warning">文件包含完整图像和路线备注，未加密。请确认内容已脱敏且允许分享。</p>
+  <div class="buttons"><button id="sendTour" class="primary"><i data-icon="route"></i>导览 HTML</button><button id="sendQuiz"><i data-icon="scan-search"></i>挑战 HTML</button><button id="sendReview" class="primary" hidden><i data-icon="download"></i>复习导览 HTML</button></div>
+  <section id="handoff">
+    <h2>局部复核包</h2>
+    <label>匿名编号<input id="caseName" maxlength="64" placeholder="CASE-01" autocomplete="off"></label>
+    <label>裁片宽度（原图像素）<input type="number" id="cropWidth" min="3" max="1280" value="300"></label>
+    <div id="cropPreview"></div>
+    <p class="warning">仅含预览区域、原图坐标、镜头名称及备注。请核对裁片内文字和身份信息。</p>
+    <button id="sendCase"><i data-icon="layers"></i>导出局部复核包 JSON</button>
+  </section>
+</dialog>
+<!-- @@LICENSE@@ -->
+<script id="project" type="application/json">@@DATA@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

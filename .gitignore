@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+node_modules/
+*.points.json
+.DS_Store
+*.svs
+*.ndpi
+*.dcm

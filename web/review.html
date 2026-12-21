@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>SlideAnchor · 视野复核</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span data-icon="locate-fixed"></span>SlideAnchor</div>
+  <div class="file"><i data-icon="layers"></i><b id="caseId"></b></div>
+  <div class="actions">
+    <button id="demo" hidden><i data-icon="mouse-pointer-2"></i>Skydive 演示</button>
+    <button id="load" title="载入交接包或复核回执" aria-label="载入交接包或复核回执"><i data-icon="folder-open"></i><span>载入</span></button>
+    <button class="primary" id="export"><i data-icon="download"></i>导出复核</button>
+  </div>
+</header>
+<main>
+  <section class="workspace">
+    <div class="inspect">
+      <h1 id="title"></h1>
+      <span id="badge"></span>
+    </div>
+    <div id="stage">
+      <canvas id="slide" aria-label="局部视野，点击定位" title="点击标记复核位置，拖动平移"></canvas>
+      <div class="floating zoom">
+        <button id="out" data-icon="minus" title="缩小" aria-label="缩小"></button>
+        <output id="percent"></output>
+        <button id="in" data-icon="plus" title="放大" aria-label="放大"></button>
+        <button id="fit" data-icon="maximize" title="完整视野" aria-label="完整视野"></button>
+      </div>
+      <div id="toast" role="status" hidden></div>
+    </div>
+    <div class="coordinate"><i data-icon="crosshair"></i><span id="focus"></span>
+      <button id="clear" data-icon="x" aria-label="清除指点" title="清除指点"></button>
+      <span id="bounds"></span>
+    </div>
+  </section>
+  <aside>
+    <section class="queue">
+      <div class="heading"><h2>复核队列</h2><output id="progress"></output></div>
+      <div id="list"></div>
+    </section>
+    <section class="decision">
+      <div id="sourceNote"></div>
+      <div id="choices" role="group" aria-label="复核状态">
+        <button data-status="pending">待复核</button>
+        <button data-status="verified">已核对</button>
+        <button data-status="discuss">需讨论</button>
+      </div>
+      <label for="comment">复核意见</label>
+      <textarea id="comment" rows="3" maxlength="1000" placeholder="记录定位说明或待讨论的问题"></textarea>
+      <button id="next" class="primary">下一处待复核<i data-icon="arrow-right"></i></button>
+    </section>
+  </aside>
+</main>
+<dialog id="output">
+  <div class="heading"><h2>导出复核</h2><button data-icon="x" title="取消" aria-label="取消" data-close></button></div>
+  <div id="summary"></div>
+  <button id="receipt" class="primary"><i data-icon="download"></i>回执 GeoJSON</button>
+  <p>含全部区域、原图坐标及意见，不含图像。</p>
+  <button id="disputes"><i data-icon="share-2"></i>仅分享需讨论视野</button>
+  <button id="allFields"><i data-icon="layers"></i>打包全部视野</button>
+  <p>HTML 含所选视野的图像和文字，未加密。分享前请确认已脱敏、已获授权。</p>
+</dialog>
+<dialog id="instructions">
+  <div class="heading"><h2>Skydive 演示口令</h2><button data-icon="x" title="关闭" aria-label="关闭" data-close></button></div>
+  <p>仅限公开样例。启用桌面助手前请关闭无关窗口，勿暴露患者信息。</p>
+  <textarea id="prompt" readonly rows="6">仅在当前 SlideAnchor 的 CAM16-DEMO 公开示例中操作。打开“粉色斑块”，将状态设为“需讨论”，在复核意见里填入“请复核此处的定位”。不要作医学判断或核对其他视野。打开“导出复核”后停下，由我核对，不要下载或发送。</textarea>
+  <button id="copy" class="primary">复制口令</button>
+</dialog>
+<input hidden type="file" id="input" accept=".json,.geojson,application/json,application/geo+json">
+<!-- @@LICENSE@@ -->
+<script id="case-data" type="application/json">@@DATA@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

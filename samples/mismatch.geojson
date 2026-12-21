@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "schema": "slideanchor.receipt/v1",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "objectType": "annotation",
+        "name": "粉色斑块",
+        "label": "粉色斑块",
+        "regionId": "r2",
+        "caseId": "CAM16-DEMO",
+        "slideWidth": 1200,
+        "slideHeight": 750,
+        "imageDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "verified",
+        "comment": "已核对指点位置，位于浅色圆点群边缘。",
+        "focusX": 392,
+        "focusY": 421
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              242,
+              321
+            ],
+            [
+              542,
+              321
+            ],
+            [
+              542,
+              521
+            ],
+            [
+              242,
+              521
+            ],
+            [
+              242,
+              321
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "image": "samples/tissue.jpg",
+  "size": [
+    600,
+    300
+  ],
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "median_error_px": 0.1097836682582475,
+  "cases": [
+    {
+      "point": [
+        564,
+        320
+      ],
+      "zoom": 1.0,
+      "before": [
+        300,
+        150
+      ],
+      "expected": [
+        155,
+        99
+      ],
+      "prediction": {
+        "status": "tracked",
+        "x": 155.00421485624037,
+        "y": 99.00184677511126,
+        "evidence": {
+          "keypoints": [
+            1600,
+            1600
+          ],
+          "matches": 1153,
+          "inliers": 1153,
+          "scale": 1.0,
+          "angle_deg": -0.0,
+          "median_residual_px": 0.004
+        }
+      },
+      "error_px": 0.004601694409511747
+    },
+    {
+      "point": [
+        392,
+        421
+      ],
+      "zoom": 1.3,
+      "before": [
+        300,
+        150
+      ],
+      "expected": [
+        165,
+        210
+      ],
+      "prediction": {
+        "status": "tracked",
+        "x": 164.91234210819206,
+        "y": 209.93390500911548,
+        "evidence": {
+          "keypoints": [
+            1600,
+            1600
+          ],
+          "matches": 582,
+          "inliers": 579,
+          "scale": 1.3001,
+          "angle_deg": -0.001,
+          "median_residual_px": 0.082
+        }
+      },
+      "error_px": 0.1097836682582475
+    },
+    {
+      "point": [
+        777,
+        229
+      ],
+      "zoom": 1.6,
+      "before": [
+        300,
+        150
+      ],
+      "expected": [
+        450,
+        90
+      ],
+      "prediction": {
+        "status": "tracked",
+        "x": 449.8586072344167,
+        "y": 89.83109027238115,
+        "evidence": {
+          "keypoints": [
+            1499,
+            1600
+          ],
+          "matches": 339,
+          "inliers": 338,
+          "scale": 1.6001,
+          "angle_deg": -0.003,
+          "median_residual_px": 0.123
+        }
+      },
+      "error_px": 0.22027802941639607
+    }
+  ]
+}
